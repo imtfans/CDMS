@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CDMS - Settings</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>CDMS</h2>
+    <p>Cooperative Digital Management System</p>
+    <ul>
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="members.html">Members</a></li>
+        <li><a href="contributions.html">Contributions</a></li>
+        <li><a href="loans.html">Loans</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="settings.html" class="active">Settings</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <header>
+        <h1>System Settings</h1>
+        <p>Manage system configuration and admin preferences</p>
+    </header>
+
+    <!-- Admin Profile -->
+    <div class="form-container">
+        <h3>Admin Profile</h3>
+        <form id="profileForm">
+            <label>Admin Name</label>
+            <input type="text" id="adminName" placeholder="Enter admin name">
+
+            <label>Email Address</label>
+            <input type="email" id="adminEmail" placeholder="Enter email">
+
+            <button type="submit">Save Profile</button>
+        </form>
+    </div>
+
+    <!-- Change Password -->
+    <div class="form-container">
+        <h3>Change Password</h3>
+        <form id="passwordForm">
+            <label>Current Password</label>
+            <input type="password" required>
+
+            <label>New Password</label>
+            <input type="password" required>
+
+            <label>Confirm New Password</label>
+            <input type="password" required>
+
+            <button type="submit">Update Password</button>
+        </form>
+    </div>
+
+    <!-- Cooperative Details -->
+    <div class="form-container">
+        <h3>Cooperative Information</h3>
+        <form id="coopForm">
+            <label>Cooperative Name</label>
+            <input type="text" id="coopName" placeholder="Enter cooperative name">
+
+            <label>Registration Number</label>
+            <input type="text" id="regNumber" placeholder="Enter registration number">
+
+            <label>Office Address</label>
+            <input type="text" id="officeAddress" placeholder="Enter address">
+
+            <button type="submit">Save Information</button>
+        </form>
+    </div>
+
+    <footer>
+        <p>© 2026 RiseAfriech Solutions. All Rights Reserved.</p>
+    </footer>
+</div>
+
+<script>
+/* Save Admin Profile */
+document.getElementById("profileForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const name = document.getElementById("adminName").value;
+    const email = document.getElementById("adminEmail").value;
+
+    localStorage.setItem("adminName", name);
+    localStorage.setItem("adminEmail", email);
+
+    alert("Profile saved successfully!");
+});
+
+/* Save Cooperative Info */
+document.getElementById("coopForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const coopName = document.getElementById("coopName").value;
+    const regNumber = document.getElementById("regNumber").value;
+    const officeAddress = document.getElementById("officeAddress").value;
+
+    localStorage.setItem("coopName", coopName);
+    localStorage.setItem("regNumber", regNumber);
+    localStorage.setItem("officeAddress", officeAddress);
+
+    alert("Cooperative information saved!");
+});
+
+/* Password Update Demo */
+document.getElementById("passwordForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    alert("Password updated successfully (Demo Mode)");
+});
+</script>
+
+</body>
+</html>

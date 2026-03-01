@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CDMS Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body { font-family: Arial; margin: 30px; background-color:#F5F5F5; }
+.sidebar { width:220px; background-color:#1E3A8A; color:#fff; position:fixed; height:100%; padding:20px; }
+.sidebar ul { list-style:none; padding:0; }
+.sidebar ul li { margin:15px 0; }
+.sidebar ul li a { color:#fff; text-decoration:none; }
+.sidebar ul li a.active { font-weight:bold; }
+.main { margin-left:240px; padding:20px; }
+header { display:flex; justify-content:space-between; align-items:center; }
+header h1 { margin:0; }
+#logoutBtn { padding:6px 12px; background-color:#FF4B4B; color:#fff; border:none; border-radius:6px; cursor:pointer; }
+.cards { display:flex; gap:15px; margin-top:20px; }
+.card { background-color:#E5ECF6; padding:20px; border-radius:8px; flex:1; }
+.charts { display:flex; gap:20px; margin-top:30px; }
+.chart-container { flex:1; background:#fff; padding:20px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
+.table-container { margin-top:30px; background:#fff; padding:20px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
+table { width:100%; border-collapse: collapse; }
+table th, table td { border:1px solid #ddd; padding:8px; text-align:left; }
+.logo-small { width:50px; height:50px; border-radius:50%; object-fit:cover; margin-bottom:15px; }
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>CDMS</h2>
+    <ul>
+        <li><a href="index.html" class="active">Dashboard</a></li>
+        <li><a href="members.html">Members</a></li>
+        <li><a href="contributions.html">Contributions</a></li>
+        <li><a href="loans.html">Loans</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="settings.html">Settings</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <header>
+        <h1>Dashboard</h1>
+        <button id="logoutBtn">Logout</button>
+    </header>
+
+    <div class="cards">
+        <div class="card"><h3>Total Members</h3><p>120</p></div>
+        <div class="card"><h3>Total Savings</h3><p>₦45,200,000</p></div>
+        <div class="card"><h3>Outstanding Loans</h3><p>₦12,800,000</p></div>
+        <div class="card"><h3>Loans in Arrears</h3><p>₦350,000</p></div>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts">
+        <div class="chart-container">
+            <canvas id="savingsChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <canvas id="loansChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Recent Transactions Table -->
+    <div class="table-container">
+        <h3>Recent Transactions</h3>
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Member</th>
+                <th>Type</th>
+                <th>Amount</th>
+            </tr>
+            <tr><td>Feb 20</td><td>John Doe</td><td>Contribution</td><td>₦50,000</td></tr>
+            <tr><td>Feb 19</td><td>Grace Williams</td><td>Loan Repayment</td><td>₦110,000</td></tr>
+            <tr><td>Feb 18</td><td>James Okoro</td><td>Loan Disbursement</td><td>₦500,000</td></tr>
+        </table>
+    </div>
+
+</div>
+
+<script>
+    // Session check
+    if(localStorage.getItem("adminLoggedIn") !== "true"){
+        window.location.href = "home.html";
+    }
+
+
+
+    // Logout
+    document.getElementById("logoutBtn").addEventListener("click", function(){
+        localStorage.removeItem("adminLoggedIn");
+        window.location.href = "home.html";
+    });
+
+    // Savings Chart
+    const ctx1 = document.getElementById('savingsChart').getContext('2d');
+    new Chart(ctx1, {
+        type: 'line',
+        data: {
+            labels: ['Jan','Feb','Mar','Apr','May','Jun'],
+            datasets: [{
+                label: 'Total Savings (₦)',
+                data: [40000000,41000000,42000000,43000000,44000000,45200000],
+                borderColor: 'rgba(30, 144, 255, 0.9)',
+                backgroundColor: 'rgba(30, 144, 255, 0.2)',
+                fill: true,
+                tension: 0.4
+            }]
+        }
+    });
+
+    // Loans Chart
+    const ctx2 = document.getElementById('loansChart').getContext('2d');
+    new Chart(ctx2, {
+        type: 'bar',
+        data: {
+            labels: ['Jan','Feb','Mar','Apr','May','Jun'],
+            datasets: [{
+                label: 'Outstanding Loans (₦)',
+                data: [12000000,12500000,12300000,13000000,12800000,12800000],
+                backgroundColor: 'rgba(255, 99, 132, 0.7)'
+            }]
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CDMS - Loans</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>CDMS</h2>
+    <p>Cooperative Digital Management System</p>
+    <ul>
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="members.html">Members</a></li>
+        <li><a href="contributions.html">Contributions</a></li>
+        <li><a href="loans.html" class="active">Loans</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="settings.html">Settings</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <header>
+        <h1>Loan Management</h1>
+        <p>Manage loan applications, disbursements, and repayments</p>
+    </header>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Total Loans Issued</h3>
+            <p>₦25,500,000</p>
+        </div>
+        <div class="card">
+            <h3>Outstanding Loans</h3>
+            <p>₦12,800,000</p>
+        </div>
+        <div class="card">
+            <h3>Loans in Arrears</h3>
+            <p>₦350,000</p>
+        </div>
+        <div class="card">
+            <h3>Fully Repaid Loans</h3>
+            <p>₦12,350,000</p>
+        </div>
+    </div>
+
+   <div class="form-container">
+    <h3>New Loan Application</h3>
+    <form id="loanForm">
+
+        <label>Member Name</label>
+        <input type="text" id="memberName" placeholder="Enter member name" required>
+
+        <label>Loan Amount (₦)</label>
+        <input type="number" id="loanAmount" placeholder="Enter loan amount" required>
+
+        <label>Interest Rate (%)</label>
+        <input type="number" id="interestRate" placeholder="Enter interest rate" required>
+
+        <label>Loan Duration (Months)</label>
+        <input type="number" id="loanDuration" placeholder="Enter duration" required>
+
+        <div style="margin-top:15px;">
+            <button type="button" onclick="calculateLoan()">Calculate</button>
+            <button type="submit">Approve & Submit Loan</button>
+        </div>
+
+    </form>
+
+    <div class="loan-result" id="loanResult" style="margin-top:20px; display:none;">
+        <h4>Loan Summary</h4>
+        <p><strong>Total Interest:</strong> ₦<span id="totalInterest"></span></p>
+        <p><strong>Total Amount Payable:</strong> ₦<span id="totalPayable"></span></p>
+        <p><strong>Monthly Repayment:</strong> ₦<span id="monthlyPayment"></span></p>
+    </div>
+   </div>
+
+    <div class="table-container">
+        <h3>Loan Records</h3>
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Member</th>
+                <th>Loan Amount (₦)</th>
+                <th>Status</th>
+                <th>Balance (₦)</th>
+            </tr>
+            <tr>
+                <td>Feb 18, 2026</td>
+                <td>James Okoro</td>
+                <td>500,000</td>
+                <td>Active</td>
+                <td>300,000</td>
+            </tr>
+            <tr>
+                <td>Jan 25, 2026</td>
+                <td>Grace Williams</td>
+                <td>800,000</td>
+                <td>Repaid</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>Jan 10, 2026</td>
+                <td>John Doe</td>
+                <td>1,200,000</td>
+                <td>In Arrears</td>
+                <td>150,000</td>
+            </tr>
+        </table>
+    </div>
+
+    <footer>
+        <p>© 2026 RiseAfriech Solutions. All Rights Reserved.</p>
+    </footer>
+
+</div>
+
+<!-- Script must go after elements are loaded -->
+<script>
+function calculateLoan() {
+    const amount = parseFloat(document.getElementById("loanAmount").value);
+    const rate = parseFloat(document.getElementById("interestRate").value);
+    const duration = parseFloat(document.getElementById("loanDuration").value);
+
+    if (!amount || !rate || !duration) {
+        alert("Please fill all fields correctly.");
+        return;
+    }
+
+    const totalInterest = (amount * rate / 100);
+    const totalPayable = amount + totalInterest;
+    const monthlyPayment = totalPayable / duration;
+
+    document.getElementById("totalInterest").innerText = totalInterest.toLocaleString();
+    document.getElementById("totalPayable").innerText = totalPayable.toLocaleString();
+    document.getElementById("monthlyPayment").innerText = monthlyPayment.toLocaleString();
+
+    document.getElementById("loanResult").style.display = "block";
+}
+
+// Wait until DOM loads
+document.addEventListener("DOMContentLoaded", function() {
+    const loanForm = document.getElementById("loanForm");
+    loanForm.addEventListener("submit", function(e) {
+        e.preventDefault(); // Prevent page reload
+        alert("Loan successfully approved and submitted!");
+        this.reset();
+        document.getElementById("loanResult").style.display = "none";
+    });
+});
+</script>
+
+</body>
+</html>

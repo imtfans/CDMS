@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CDMS - Reports</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>CDMS</h2>
+    <p>Cooperative Digital Management System</p>
+    <ul>
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="members.html">Members</a></li>
+        <li><a href="contributions.html">Contributions</a></li>
+        <li><a href="loans.html">Loans</a></li>
+        <li><a href="reports.html" class="active">Reports</a></li>
+        <li><a href="settings.html">Settings</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <header>
+        <h1>Financial Reports</h1>
+        <p>Comprehensive overview of cooperative performance</p>
+    </header>
+
+    <!-- Summary Cards -->
+    <div class="cards">
+        <div class="card">
+            <h3>Total Contributions</h3>
+            <p>₦45,200,000</p>
+        </div>
+        <div class="card">
+            <h3>Total Loans Issued</h3>
+            <p>₦25,500,000</p>
+        </div>
+        <div class="card">
+            <h3>Outstanding Loans</h3>
+            <p>₦12,800,000</p>
+        </div>
+        <div class="card">
+            <h3>Net Cooperative Balance</h3>
+            <p>₦19,700,000</p>
+        </div>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="form-container">
+        <h3>Generate Report</h3>
+        <form>
+            <label>Select Report Type</label>
+            <select>
+                <option>Monthly Summary</option>
+                <option>Loan Performance</option>
+                <option>Contribution History</option>
+                <option>Member Statement</option>
+            </select>
+
+            <label>Select Month</label>
+            <input type="month">
+
+            <button type="button" onclick="generateReport()">Generate Report</button>
+        </form>
+    </div>
+
+    <!-- Report Table -->
+    <div class="table-container">
+        <h3>Monthly Savings Report (Sample)</h3>
+        <table>
+            <tr>
+                <th>Month</th>
+                <th>Total Contributions (₦)</th>
+                <th>Total Loans (₦)</th>
+                <th>Net Balance (₦)</th>
+            </tr>
+            <tr>
+                <td>January 2026</td>
+                <td>7,500,000</td>
+                <td>4,000,000</td>
+                <td>3,500,000</td>
+            </tr>
+            <tr>
+                <td>February 2026</td>
+                <td>8,200,000</td>
+                <td>3,500,000</td>
+                <td>4,700,000</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Print Button -->
+    <div style="margin-top:20px;">
+        <button onclick="window.print()">Print Report</button>
+        <button onclick="downloadPDF()">Download PDF Report</button>
+    </div>
+
+    <footer>
+        <p>© 2026 RiseAfriech Solutions. All Rights Reserved.</p>
+    </footer>
+
+</div>
+
+<script>
+function generateReport() {
+    alert("Report generated successfully (Demo Mode)");
+}
+</script>
+
+</body>
+</html>

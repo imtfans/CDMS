@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CDMS - Contributions</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>CDMS</h2>
+    <p>Cooperative Digital Management System</p>
+    <ul>
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="members.html">Members</a></li>
+        <li><a href="contributions.html" class="active">Contributions</a></li>
+        <li><a href="loans.html">Loans</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="settings.html">Settings</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <header>
+        <h1>Contributions Management</h1>
+        <p>Track and manage member contributions</p>
+    </header>
+
+    <!-- Add Contribution Form -->
+    <div class="form-container">
+        <h3>Add New Contribution</h3>
+        <form>
+            <label>Member Name</label>
+            <input type="text" placeholder="Enter member name" required>
+
+            <label>Contribution Type</label>
+            <select required>
+                <option value="">Select type</option>
+                <option>Savings</option>
+                <option>Special Contribution</option>
+                <option>Project Fund</option>
+            </select>
+
+            <label>Amount (₦)</label>
+            <input type="number" placeholder="Enter amount" required>
+
+            <label>Date</label>
+            <input type="date" required>
+
+            <button type="submit">Record Contribution</button>
+        </form>
+    </div>
+
+    <!-- Contributions Table -->
+    <div class="table-container">
+        <h3>Contribution History</h3>
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Member</th>
+                <th>Type</th>
+                <th>Amount (₦)</th>
+                <th>Status</th>
+            </tr>
+            <tr>
+                <td>Feb 20, 2026</td>
+                <td>John Doe</td>
+                <td>Savings</td>
+                <td>50,000</td>
+                <td>Completed</td>
+            </tr>
+            <tr>
+                <td>Feb 18, 2026</td>
+                <td>Grace Williams</td>
+                <td>Project Fund</td>
+                <td>100,000</td>
+                <td>Completed</td>
+            </tr>
+            <tr>
+                <td>Feb 15, 2026</td>
+                <td>James Okoro</td>
+                <td>Special Contribution</td>
+                <td>75,000</td>
+                <td>Pending</td>
+            </tr>
+        </table>
+    </div>
+
+    <footer>
+        <p>© 2026 RiseAfriech Solutions. All Rights Reserved.</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
